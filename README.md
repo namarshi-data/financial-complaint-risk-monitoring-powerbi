@@ -170,4 +170,4 @@ Checks and expected outputs: [validation guide](docs/data_validation_guide.md).
 
 **Namarshi Palit**, Data Analyst in Toronto, focused on financial reporting, BI, data quality and reconciliation.
 
-[GitHub](https://github.com/namarshi-data) · [LinkedIn](https://www.linkedin.com/in/namarshi-palit-1a9534186) · namarshi.palit.official@gmail.com
+[GitHub](https://github.com/namarshi-data) · [LinkedIn](https://www.linkedin.com/in/namarshi-palit-1a9534186) · [Email](mailto:namarshi.palit.official@gmail.com)
