@@ -82,10 +82,10 @@ The decomposition tree helps locate contributing categories and issues; it doesn
 | KPI | Definition | Value |
 |---|---|---:|
 | Complaint count | Distinct count of Complaint ID | 996 |
-| Timely response rate | Timely responses ÷ total complaints | 97.9% |
-| Late response rate | Late responses ÷ total complaints | 2.1% |
-| Top 10 company concentration | Complaints from the top 10 companies ÷ total | 55.1% |
-| Complex narrative rate | Narratives of 300+ words ÷ total | 25.5% |
+| Timely response rate | Timely responses / total complaints | 97.9% |
+| Late response rate | Late responses / total complaints | 2.1% |
+| Top 10 company concentration | Complaints from the top 10 companies / total | 55.1% |
+| Complex narrative rate | Narratives of 300+ words / total | 25.5% |
 | High-risk flag | Late response **or** a 300+ word narrative | 26.8% |
 | Operational risk score | Company score: late-response rate × 50 + complaint share × 35 + complex-narrative rate × 15 | — |
 
