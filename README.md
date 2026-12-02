@@ -87,7 +87,7 @@ The decomposition tree helps locate contributing categories and issues; it doesn
 | Top 10 company concentration | Complaints from the top 10 companies ÷ total | 55.1% |
 | Complex narrative rate | Narratives of 300+ words ÷ total | 25.5% |
 | High-risk flag | Late response **or** a 300+ word narrative | 26.8% |
-| Operational risk score | Weighted company score: complaint share 40%, late-response rate 35%, complex-narrative rate 25% | — |
+| Operational risk score | Company score: late-response rate × 50 + complaint share × 35 + complex-narrative rate × 15 | — |
 
 The high-risk flag and operational risk score are project-defined measures for prioritizing review. Neither is a regulatory classification, a validated severity score or an automated decision. Details: [DAX measure library](docs/dax_measure_library.md) and [risk-scoring logic](docs/risk_scoring_logic.md).
 
@@ -108,7 +108,7 @@ erDiagram
 | Quality area | Result or treatment |
 |---|---|
 | Record uniqueness | 996 records, 996 unique Complaint IDs |
-| Category consistency | 11 raw category labels standardized to 10 reporting categories |
+| Category consistency | 11 source category labels standardized to 10 reporting categories |
 | Missing geography | 0.7% missing state, kept as `Unknown` so the gap stays visible |
 | Channel coverage | 100% web submissions, so channel comparisons aren't possible |
 | Aggregate reconciliation | QA summary counts checked against the fact table |
@@ -135,13 +135,13 @@ erDiagram
 2. [DAX measure library](docs/dax_measure_library.md): KPI calculations
 3. [Risk-scoring logic](docs/risk_scoring_logic.md): flag definitions and assumptions
 4. [Data-quality documentation](docs/data_quality_governance.md): controls and limitations
-5. [Power Query transformation guide](docs/power_query_transformation_guide.md): data preparation
+5. [Power Query transformations](docs/power_query_transformations.md): the preparation steps, copied from the report
 
 ## Open locally
 
 **Power BI report**
 1. Open `powerbi/financial_complaint_analytics.pbix` in Power BI Desktop.
-2. Go to **Transform data → Data source settings** and point the sources to your local `data/raw/` folder.
+2. Go to **Transform data → Data source settings** and point all three CSV sources to your local `data/raw/` folder (the saved paths are from the author's machine).
 3. Refresh the tables. More detail in the [deployment guide](docs/deployment_guide.md).
 
 **Data validation**
@@ -159,6 +159,7 @@ Checks and expected outputs: [validation guide](docs/data_validation_guide.md).
 ## Limitations
 
 - Results describe this 996-complaint sample. Company rankings aren't adjusted for customer base, market share or transaction volume.
+- Rates for companies with one or two complaints swing between 0% and 100%: 10 of the 16 companies in the High risk band have a single complaint. Read the risk score alongside complaint volume.
 - The data is U.S. complaint data and shouldn't be read as Canadian customer complaints.
 - Uneven date coverage limits conclusions about long-term trends.
 - Narrative length is a proxy for review effort. It doesn't measure financial, legal or regulatory severity.

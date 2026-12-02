@@ -26,7 +26,11 @@ def main() -> None:
     fact["is_complex"] = (fact["narrative_word_count"] >= 300).astype(int)
     fact["is_high_risk"] = ((fact["is_late"] == 1) | (fact["is_complex"] == 1)).astype(int)
 
-    top_categories = fact.groupby("label_clean")["Complaint ID"].nunique().sort_values(ascending=False).head(10)
+    # Same standardization as Power Query: money_transfers is merged into money_transfer.
+    fact["category_reporting"] = (
+        fact["label_clean"].str.strip().str.lower().replace({"money_transfers": "money_transfer"})
+    )
+    top_categories = fact.groupby("category_reporting")["Complaint ID"].nunique().sort_values(ascending=False)
     top_companies = fact.groupby("Company")["Complaint ID"].nunique().sort_values(ascending=False).head(10)
 
     lines = [
@@ -37,7 +41,8 @@ def main() -> None:
         f"- Records: {len(fact):,}",
         f"- Unique complaints: {fact['Complaint ID'].nunique():,}",
         f"- Companies: {fact['Company'].nunique():,}",
-        f"- Categories: {fact['label_clean'].nunique():,}",
+        f"- Source category labels: {fact['label_clean'].nunique():,}",
+        f"- Reporting categories: {fact['category_reporting'].nunique():,}",
         f"- Date range: {fact['Date received'].min().date()} to {fact['Date received'].max().date()}",
         f"- Timely response rate: {pct(fact['is_timely'].mean())}",
         f"- Late response rate: {pct(fact['is_late'].mean())}",
@@ -46,7 +51,7 @@ def main() -> None:
         f"- Missing state rate: {pct(fact['State'].isna().mean())}",
         f"- Web submission rate: {pct((fact['Submitted via'] == 'Web').mean())}",
         "",
-        "## Top Categories",
+        "## Reporting Categories",
         "",
         "| Category | Complaints |",
         "|---|---:|",

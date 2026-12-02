@@ -22,19 +22,31 @@ python scripts/validate_data.py
 python scripts/generate_data_profile.py
 ```
 
-## Recommended Checks
+## Checks in `validate_data.py`
 
-| Check | Purpose |
+The script stops with `[FAIL]` and a non-zero exit code on the first failed check, so GitHub Actions marks the run as failed.
+
+| Check | What it confirms |
 |---|---|
-| Row count check | Confirms expected record count |
-| Complaint ID uniqueness | Confirms complaint-level grain |
-| Missing state check | Measures completeness issue |
-| Category standardization check | Confirms reporting categories are consistent |
-| Date range check | Confirms reporting period |
-| Timely response check | Validates response outcome fields |
-| Web submission rate check | Confirms channel limitation |
-| High-risk flag check | Confirms business-rule outputs |
-| Aggregate KPI tie-out | Confirms totals match Power BI outputs |
+| Required files | `fact_complaints.csv`, `company_category_summary.csv` and `monthly_category_kpis.csv` exist |
+| Required columns | All 12 source columns are present |
+| Complaint ID uniqueness | No duplicate complaint IDs |
+| Complaint ID completeness | No missing complaint IDs |
+| Timely response values | Only `Yes` or `No` |
+| Date validity | Every `Date received` parses as a date |
+| Submission channel | Reports a warning if more than one channel appears, because the documentation assumes 100% Web |
+| Company/category reconciliation | Counts in `company_category_summary.csv` match the fact table exactly |
+| Monthly/category reconciliation | Counts in `monthly_category_kpis.csv` match the fact table exactly |
+
+## Checks done in Power BI after refresh
+
+| Check | Expected |
+|---|---:|
+| Total records and unique complaints | 996 and 996 |
+| Late response complaints | 21 |
+| High-risk complaints | 267 |
+| Missing state rate | 0.7% |
+| Reporting categories | 10 |
 
 ## Governance Notes
 

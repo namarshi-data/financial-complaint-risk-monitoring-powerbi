@@ -6,7 +6,6 @@
 - **Finance-ready:** emphasize risk monitoring, controls, governance, and auditability.
 - **Clean layout:** avoid unnecessary visuals, excessive colors, crowded labels, and decorative design.
 - **Consistent theme:** use navy, blue, teal, slate, gray, amber, and red with clear business meaning.
-- **Recruiter-friendly:** make Power BI skills visible through star-schema modeling, DAX, drill-through, decomposition analysis, AI visuals, and governance documentation.
 - **Accessible design:** use readable fonts, strong contrast, consistent labels, and avoid relying on color alone.
 
 ---
@@ -106,7 +105,7 @@ This page allows users to investigate a specific company and understand its comp
 ## Page 5: Category & Issue Deep Dive
 
 **Purpose:**  
-Analyze root causes, complaint drivers, issue concentration, and narrative complexity.
+Locate the categories and issues behind complaint volume, and compare narrative length across categories.
 
 **Recommended visuals:**
 
@@ -120,7 +119,7 @@ Analyze root causes, complaint drivers, issue concentration, and narrative compl
 `Complaint Count → Company → Complaint Category → Issue → Response Outcome`
 
 **Business message:**  
-This page helps users move from “what happened” to “why it happened” by drilling into the major complaint drivers.
+This page shows which companies, categories and issues contribute most to complaint volume. The decomposition tree shows associations, not proven causes.
 
 ---
 
@@ -134,7 +133,6 @@ Document data assumptions, validation checks, completeness issues, and reporting
 - KPI cards:
   - Total Records
   - Unique Complaints
-  - Missing State
   - Missing State %
   - Web Submission %
   - Date Range
@@ -144,7 +142,7 @@ Document data assumptions, validation checks, completeness issues, and reporting
 - Complaint Records by Month
 
 **Business message:**  
-This page demonstrates finance-ready reporting discipline by documenting assumptions, data limitations, validation checks, and control logic.
+This page shows readers which assumptions, data limits and validation checks affect how the numbers should be read.
 
 ---
 
@@ -166,7 +164,7 @@ Use Power BI Key Influencers to explore factors associated with high-risk compla
 - Directional AI disclaimer
 
 **Business message:**  
-This page adds AI-assisted exploratory analysis while clearly stating that Key Influencers results are directional business signals, not causal proof or automated decisioning.
+This page explores which attributes are associated with the high-risk flag. Because the flag is defined by lateness and narrative length, Key Influencers will surface those two first; results are associations, not causes or automated decisions.
 
 ---
 
@@ -229,7 +227,7 @@ This page adds AI-assisted exploratory analysis while clearly stating that Key I
   - Response Outcome
   - State
 - Use drill-through from company-level visuals to the Company Detail page.
-- Use decomposition tree for root-cause exploration.
+- Use the decomposition tree to locate contributing categories and issues.
 - Use Key Influencers only as exploratory AI analysis, with an interpretation note.
 - Use tooltips to show supporting metrics such as complaint count, late response rate, complex narrative rate, and operational risk score.
 

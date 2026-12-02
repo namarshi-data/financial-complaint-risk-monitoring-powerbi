@@ -2,30 +2,13 @@
 
 ## Project Name
 
-**Financial Complaint Analytics & Risk Monitoring Dashboard**
+**Financial Complaint Analytics & Risk Monitoring**
 
 ---
 
 ## Objective
 
-Build an executive-ready Power BI dashboard that helps financial services stakeholders monitor complaint activity, response timeliness, company concentration, operational risk indicators, category drivers, and data quality controls.
-
-The project is designed to demonstrate how Power BI can support financial complaint monitoring, risk prioritization, operational reporting, and governance-ready analytics.
-
----
-
-## Target Roles
-
-This project is aligned with the skill requirements for:
-
-- Data Analyst
-- Financial Analyst
-- Business Intelligence Analyst
-- Reporting Analyst
-- Risk Analyst
-- Operational Risk Analyst
-- Credit Risk Analytics Analyst
-- Power BI Analyst
+A seven-page Power BI report that helps financial services teams monitor complaint volume, response timeliness, company concentration, review-priority indicators, category drivers and data-quality controls.
 
 ---
 
@@ -52,7 +35,7 @@ This dashboard simulates how a financial services analytics team could monitor c
 | Complaint Records | 996 |
 | Unique Complaints | 996 |
 | Companies | 245 |
-| Raw Category Keys | 11 |
+| Source Category Labels | 11 |
 | Standardized Categories | 10 |
 | Timely Response Rate | 97.9% |
 | Late Response Rate | 2.1% |
@@ -89,7 +72,7 @@ The Power BI report includes seven analytical pages:
 | Risk & Timeliness Monitoring | Late response tracking, timeliness target monitoring, and company-level risk ranking |
 | Company Benchmarking | Company comparison, top company concentration, and category heatmap analysis |
 | Company Detail Drill-through | Company-specific investigation page with trend, category, issue, and response outcome analysis |
-| Category & Issue Deep Dive | Root-cause analysis using category volume, issue concentration, narrative complexity, and decomposition tree |
+| Category & Issue Deep Dive | Locates contributing categories and issues using volume, issue concentration, narrative length and a decomposition tree (associations, not proven causes) |
 | Data Quality & Governance | Data completeness checks, validation notes, assumptions, and governance controls |
 | AI Insights: Risk Drivers | Power BI Key Influencers analysis for high-risk complaint indicators |
 
@@ -105,7 +88,7 @@ The Power BI report includes seven analytical pages:
 | High-Risk Complaint Rate | Measures complaints flagged by operational risk rules |
 | Complex Narrative Rate | Measures complaint narrative complexity |
 | Top 10 Company Concentration Rate | Measures concentration risk across companies |
-| Operational Risk Score | Combines volume share, late response rate, and complexity into a prioritization score |
+| Operational Risk Score | Late response rate × 50 + complaint share × 35 + complex narrative rate × 15 |
 
 ---
 
@@ -137,32 +120,4 @@ This project demonstrates:
 - Power BI Key Influencers visual
 - Data quality documentation
 - Governance and assumptions documentation
-- GitHub-ready project organization
-
----
-
-## Recruiter Value
-
-This project demonstrates the ability to build a complete analytics product, not just dashboard visuals.
-
-It includes:
-
-- Clean data preparation
-- A structured semantic model
-- Business-focused DAX measures
-- Executive and operational reporting pages
-- Risk and timeliness monitoring
-- Company benchmarking
-- Drill-through investigation
-- Root-cause analysis
-- Data governance documentation
-- Responsible AI interpretation notes
-- Deployment-ready GitHub structure
-
----
-
-## Portfolio Positioning
-
-This project is positioned as a finance analytics portfolio project for banking, risk, compliance, operations, and business intelligence analyst roles.
-
-It shows how Power BI can be used to turn complaint-level data into actionable reporting for executives, analysts, risk teams, and governance stakeholders.
+- Python validation of source data and QA tables

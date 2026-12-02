@@ -15,7 +15,7 @@ The purpose of this documentation is to make the report transparent, auditable, 
 | Date coverage | Passed | Complaint date range is Mar 2015 to Sep 2021. |
 | Submission channel variation | Limited | Submission channel is 100% Web, so channel segmentation is not analytically useful. |
 | Primary reporting source | Confirmed | `Fact_Complaints` is used as the primary reporting source. |
-| QA aggregate validation | Passed | QA summary tables were used to reconcile aggregate complaint counts and KPI outputs. |
+| QA aggregate validation | Passed | `scripts/validate_data.py` reconciles complaint counts in both QA summary tables to the fact table. |
 | AI output interpretation | Monitored | AI visual outputs are treated as directional insights, not causal proof or automated decisioning. |
 
 ---
@@ -24,7 +24,7 @@ The purpose of this documentation is to make the report transparent, auditable, 
 
 `Complaint ID` is used as the unique transaction key for complaint-level reporting. This supports distinct-count KPIs, reconciliation checks, and drill-through analysis.
 
-Complaint category labels were standardized to support consistent reporting and aggregation across executive, company, category, and risk monitoring pages.
+Complaint category labels were standardized (11 source labels to 10 reporting categories) to support consistent reporting and aggregation across executive, company, category, and risk monitoring pages.
 
 Missing state values are classified as `Unknown`. This preserves the full complaint record population while making data gaps visible in governance reporting.
 
@@ -38,7 +38,7 @@ QA summary tables were used to validate aggregate complaint counts against the c
 
 ## 3. Known Limitations
 
-- The dataset should not be described as Canadian customer data because the geographic field uses U.S.-style state codes.
+- The data is U.S. complaint data (CFPB fields and U.S. state codes) and should not be described as Canadian customer data.
 - Submission channel does not provide segmentation value because all complaint records were submitted through Web.
 - Complaint dates are not evenly distributed across the full date range, so trend interpretation should consider period concentration.
 - Narrative word count is used as a proxy for complaint complexity. It does not measure legal, regulatory, or financial severity directly.
@@ -104,7 +104,7 @@ These QA tables are used as validation references only. The Power BI report uses
 
 ## 7. Governance Interpretation
 
-This project applies a finance-ready reporting approach by documenting:
+The project documents:
 
 - Business definitions
 - Data quality checks

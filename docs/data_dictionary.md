@@ -2,7 +2,7 @@
 
 This document describes the source data, processed fields, model-ready tables, and validation tables used in the Financial Complaint Analytics Power BI project.
 
-The report is built around a complaint-level fact table and supporting dimension tables for date, company, category, state, response outcome, and submission channel.
+The report uses one complaint-level fact table with dimension tables for date, company, category, state, response outcome and submission channel.
 
 ---
 
@@ -17,7 +17,7 @@ The report is built around a complaint-level fact table and supporting dimension
 | month | Text / Date helper | Complaint month in `YYYY-MM` format. Used as a source helper for monthly reporting. |
 | Product | Text | Original product or complaint category description from the source data. |
 | label_clean | Text | Cleaned complaint category key used for consistent category grouping. |
-| Issue | Text | Detailed complaint issue reported by the consumer. Used for issue-level and root-cause analysis. |
+| Issue | Text | Detailed complaint issue reported by the consumer. Used for issue-level analysis. |
 | Company | Text | Company associated with the complaint. Used for benchmarking, drill-through, and concentration analysis. |
 | State | Text | State code associated with the complaint. Missing values are handled as `Unknown`. |
 | Submitted via | Text | Complaint submission channel. In this dataset, submission channel is 100% Web. |
@@ -27,36 +27,33 @@ The report is built around a complaint-level fact table and supporting dimension
 
 ---
 
-## 2. Processed Fields
+## 2. Fields added in Power Query
 
-The following fields are created during data preparation in Power Query or as calculated columns in Power BI.
+Source columns are renamed on load (`Complaint ID` becomes `ComplaintID`, `Date received` becomes `DateReceived`, `Company response to consumer` becomes `CompanyResponse`, `Timely response?` becomes `TimelyResponse`, `narrative_word_count` becomes `NarrativeWordCount`, `label_clean` becomes `CategoryKey`). These fields are then added:
 
 | Field | Type | Description |
 |---|---|---|
-| MonthStart | Date | First day of the complaint month. Used for monthly trend analysis and sorting. |
-| Year | Whole number | Complaint year extracted from the complaint date. |
-| CategoryKeyClean | Text | Standardized category key derived from `label_clean`. |
-| Category Standardized | Text | Business-friendly complaint category label used in report visuals. |
-| StateClean | Text | Cleaned state value. Blank or missing state values are classified as `Unknown`. |
-| IsTimely | Whole number | Numeric timely response flag. `1` = timely response, `0` = not timely. |
-| IsLate | Whole number | Numeric late response flag. `1` = late response, `0` = timely response. |
-| Narrative Complexity Band | Text | Complaint narrative complexity grouping: `Low`, `Moderate`, `Complex`, or `Very Complex`. |
-| IsComplexNarrative | Whole number | Flag for complex narratives. `1` if `narrative_word_count >= 300`, otherwise `0`. |
-| HighRiskFlag | Whole number | High-risk complaint flag. `1` if the complaint is late or has a complex narrative. |
-| High Risk Status | Text | Business-friendly high-risk label used for Key Influencers: `High Risk` or `Not High Risk`. |
+| MonthStart | Date | First day of the complaint month. |
+| CategoryKeyClean | Text | Trimmed, lower-case category key, with `money_transfers` merged into `money_transfer` (11 source labels become 10 reporting categories). |
+| CategoryDisplay | Text | Readable category label used in slicers, for example "Debt Collection". |
+| IsTimely | Whole number | `1` if the response was timely, otherwise `0`. |
+| IsLate | Whole number | `1` if the response was late, otherwise `0`. |
+| StateClean | Text | State code, with blanks replaced by `Unknown`. |
 
----
+## 3. DAX calculated columns
 
-## 3. High-Risk Definition
-
-A complaint is classified as high risk if it meets at least one of the following conditions:
+| Field | Type | Description |
+|---|---|---|
+| HighRiskFlag | Whole number | `1` if the response was late (`IsTimely = 0`) or the narrative has 300 or more words, otherwise `0`. |
+| High Risk Status | Text | `High Risk` or `Not High Risk`; the target field for the Key Influencers visual. |
+| Narrative Complexity Band | Text | `Low` (under 100 words), `Moderate` (100–299), `Complex` (300–499) or `Very Complex` (500 or more). |
 
 ```DAX
 HighRiskFlag =
 VAR LateRisk =
-    Fact_Complaints[IsLate] = 1
+    Fact_Complaints[IsTimely] = 0
 VAR ComplexNarrativeRisk =
-    Fact_Complaints[narrative_word_count] >= 300
+    Fact_Complaints[NarrativeWordCount] >= 300
 RETURN
     IF (
         LateRisk || ComplexNarrativeRisk,
@@ -65,127 +62,62 @@ RETURN
     )
 ```
 
-This definition combines two operational risk indicators:
-
-- Late response behavior
-- Complaint narrative complexity
-
-The high-risk flag is used for risk monitoring, KPI reporting, and the AI Insights page.
-
----
-
-## 4. Narrative Complexity Definition
-
-Narrative complexity is based on complaint narrative word count.
-
 ```DAX
 Narrative Complexity Band =
 SWITCH (
     TRUE (),
-    Fact_Complaints[narrative_word_count] >= 500, "Very Complex",
-    Fact_Complaints[narrative_word_count] >= 300, "Complex",
-    Fact_Complaints[narrative_word_count] >= 100, "Moderate",
+    Fact_Complaints[NarrativeWordCount] >= 500, "Very Complex",
+    Fact_Complaints[NarrativeWordCount] >= 300, "Complex",
+    Fact_Complaints[NarrativeWordCount] >= 100, "Moderate",
     "Low"
 )
 ```
 
-| Complexity Band | Rule |
-|---|---|
-| Low | Less than 100 words |
-| Moderate | 100 to 299 words |
-| Complex | 300 to 499 words |
-| Very Complex | 500 or more words |
+The high-risk flag is a project-defined review indicator, not a regulatory classification. 254 of the 267 flagged complaints are flagged for narrative length and 21 for a late response.
 
 ---
 
-## 5. Power BI Model Tables
+## 4. Power BI model tables
 
-The Power BI model follows a star-schema structure.
+The model is a star schema: one complaint-level fact table and six dimensions, all related many-to-one with single-direction filtering.
 
----
+| Table | Built from | Key | Relationship |
+|---|---|---|---|
+| `Fact_Complaints` | `fact_complaints.csv` | `ComplaintID` | One row per complaint |
+| `Dim_Date` | DAX `CALENDAR` over the complaint date range | `Date` | `Fact_Complaints[DateReceived]` |
+| `Dim_Company` | Distinct companies from the fact table | `Company` | `Fact_Complaints[Company]` |
+| `Dim_Category` | Distinct category keys from the fact table | `CategoryKey` | `Fact_Complaints[CategoryKeyClean]` |
+| `Dim_State` | Distinct cleaned states from the fact table | `State` | `Fact_Complaints[StateClean]` |
+| `Dim_Response` | Distinct response outcomes from the fact table | `Response Outcome` | `Fact_Complaints[CompanyResponse]` |
+| `Dim_Channel` | Distinct submission channels from the fact table | `SubmittedVia` | `Fact_Complaints[SubmittedVia]` |
 
-### `Fact_Complaints`
-
-Primary fact table containing one row per complaint.
-
-| Key Field | Description |
-|---|---|
-| Complaint ID | Unique complaint transaction key |
-| Date received / MonthStart | Connects to `Dim_Date` |
-| Company | Connects to `Dim_Company` |
-| CategoryKeyClean / Category Standardized | Connects to `Dim_Category` |
-| StateClean | Connects to `Dim_State` |
-| Company response to consumer | Connects to `Dim_Response` |
-| Submitted via | Connects to submission channel reporting |
-
----
-
-### `Dim_Date`
-
-Date dimension used for time-based filtering and trend analysis.
+### `Dim_Date` columns
 
 | Field | Description |
 |---|---|
 | Date | Calendar date |
 | Year | Calendar year |
+| Quarter | Quarter label, for example `Q3` |
 | Month Number | Month number used for sorting |
-| Month Name | Month name |
-| Year Month | Month-year display label |
+| Month Name | Short month name |
+| Year Month | `YYYY-MM` label used on trend axes |
 | Month Start | First date of the month |
+| Year Month Index | `Year * 12 + Month`, used for sorting and month arithmetic |
 
----
-
-### `Dim_Company`
-
-Company dimension used for benchmarking, slicers, ranking, and drill-through.
+### `Dim_Category` columns
 
 | Field | Description |
 |---|---|
-| Company | Company name |
-| Company Sort / Rank fields | Optional fields used for ranking and visual sorting |
+| CategoryKey | Standardized category key |
+| Complaint Category | Display label, with three long names shortened (for example "Payday / Personal Loan") |
+
+### `Dim_Response` values
+
+Closed with explanation, Closed with non-monetary relief, Closed with monetary relief and Untimely response.
 
 ---
 
-### `Dim_Category`
-
-Complaint category dimension used for standardized category reporting.
-
-| Field | Description |
-|---|---|
-| CategoryKeyClean | Standardized category key |
-| Complaint Category | Business-friendly complaint category name |
-
----
-
-### `Dim_State`
-
-State dimension used for geographic filtering and missing state monitoring.
-
-| Field | Description |
-|---|---|
-| StateClean | Cleaned state value |
-| State Display | State label used in visuals, with missing values shown as `Unknown` |
-
----
-
-### `Dim_Response`
-
-Response outcome dimension used to analyze company response mix.
-
-| Field | Description |
-|---|---|
-| CompanyResponse | Company response or resolution outcome |
-
-Common response values include:
-
-- Closed with explanation
-- Closed with non-monetary relief
-- Closed with monetary relief
-- Untimely response
-
----
-
-## 6. QA Validation Tables
+## 5. QA Validation Tables
 
 QA tables are included to support validation of aggregate outputs against the complaint-level fact table.
 
@@ -218,7 +150,7 @@ Used to validate monthly and category-level KPI calculations.
 
 | Field | Type | Description |
 |---|---|---|
-| month | Text | Complaint month in `YYYY-MM` format |
+| month | Date | Complaint month (`YYYY-MM` in the CSV, loaded as the first day of the month) |
 | label_clean | Text | Cleaned category key |
 | complaint_count | Whole number | Complaint count by month and category |
 | avg_narrative_word_count | Decimal | Average narrative word count by month and category |
@@ -233,7 +165,7 @@ Recommended validation use:
 
 ---
 
-## 7. Data Quality Notes
+## 6. Data Quality Notes
 
 Key data quality assumptions used in the project:
 
@@ -246,7 +178,7 @@ Key data quality assumptions used in the project:
 
 ---
 
-## 8. Reporting Grain
+## 7. Reporting Grain
 
 The primary reporting grain is:
 
@@ -258,21 +190,21 @@ This means complaint-level analysis, company benchmarking, category analysis, ti
 
 ---
 
-## 9. Key Business Metrics
+## 8. Key Business Metrics
 
 | Metric | Definition |
 |---|---|
-| Complaint Count | Distinct count of Complaint ID |
+| Complaint Count | Distinct count of `ComplaintID` |
 | Timely Response Rate | Timely response complaints divided by total complaints |
 | Late Response Rate | Late response complaints divided by total complaints |
 | Complex Narrative Rate | Complex narrative complaints divided by total complaints |
 | High-Risk Complaint Rate | High-risk complaints divided by total complaints |
 | Top 10 Company Concentration Rate | Complaint share represented by the top 10 companies |
-| Operational Risk Score | Composite score based on complaint share, late response rate, and narrative complexity |
+| Operational Risk Score | Late response rate × 50 + complaint share × 35 + complex narrative rate × 15 |
 
 ---
 
-## 10. Data Refresh Notes
+## 9. Data Refresh Notes
 
 The current project uses CSV files as source data.
 

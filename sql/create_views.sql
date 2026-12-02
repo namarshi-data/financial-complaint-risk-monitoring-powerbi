@@ -1,7 +1,7 @@
 /*
 ================================================================================
 Financial Complaint Analytics & Risk Monitoring Dashboard
-MySQL Workbench Professional View Layer
+MySQL View Layer
 ================================================================================
 
 Dialect:
@@ -38,6 +38,7 @@ DROP VIEW IF EXISTS vw_dim_state;
 DROP VIEW IF EXISTS vw_dim_category;
 DROP VIEW IF EXISTS vw_dim_company;
 DROP VIEW IF EXISTS vw_dim_date;
+DROP TABLE IF EXISTS dim_date;
 DROP VIEW IF EXISTS vw_fact_complaints_clean;
 
 
@@ -403,10 +404,12 @@ FROM
 
             rate_calc.avg_narrative_word_count,
 
+            -- Same weights as the Power BI measure [Operational Risk Score]:
+            -- late-response rate 50, complaint share 35, complex-narrative rate 15.
             (
-                COALESCE(rate_calc.complaint_share, 0) * 100 * 0.35
-                + COALESCE(rate_calc.late_response_rate, 0) * 100 * 0.35
-                + COALESCE(rate_calc.complex_narrative_rate, 0) * 100 * 0.30
+                COALESCE(rate_calc.late_response_rate, 0) * 50
+                + COALESCE(rate_calc.complaint_share, 0) * 35
+                + COALESCE(rate_calc.complex_narrative_rate, 0) * 15
             ) AS operational_risk_score
 
         FROM
@@ -712,7 +715,7 @@ ORDER BY month_start, category_standardized;
 /*==============================================================================
 12. Optional Performance Recommendations
 Create indexes on the raw table only if this project is moved to a larger database.
-Do not create indexes blindly on small portfolio datasets.
+Indexes are not needed at the current 996-row size.
 ==============================================================================*/
 
 /*

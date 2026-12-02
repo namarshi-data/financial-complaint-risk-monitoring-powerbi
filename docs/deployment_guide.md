@@ -13,9 +13,11 @@ This guide explains how to open, refresh, publish, and share the Power BI report
 
    `Home > Transform Data > Data source settings`
 
-4. Confirm that the CSV file paths point to the local repository folder:
+4. Change each CSV source to your local copy of the repository. The saved paths point to the author's machine (`D:\...\data\processed\powerbi\`), so all three sources need updating:
 
-   `data/raw/`
+   - `data/raw/fact_complaints.csv`
+   - `data/raw/company_category_summary.csv`
+   - `data/raw/monthly_category_kpis.csv`
 
 5. Refresh the dataset.
 6. Review each report page to confirm visuals, slicers, drill-through navigation, and AI visuals load correctly.
@@ -26,7 +28,7 @@ This guide explains how to open, refresh, publish, and share the Power BI report
 1. Sign in to Power BI Service.
 2. Create or select a workspace, for example:
 
-   `Portfolio - Finance Analytics`
+   `Finance Analytics`
 
 3. From Power BI Desktop, select:
 
@@ -34,8 +36,8 @@ This guide explains how to open, refresh, publish, and share the Power BI report
 
 4. Publish the report to the selected workspace.
 5. Open the report in Power BI Service and confirm that all pages render correctly in Reading View.
-6. Export a PDF copy for recruiter-facing review if needed.
-7. Save final dashboard screenshots for the GitHub README and portfolio materials.
+6. Export a PDF copy (**File > Export > Export to PDF**) for readers without Power BI.
+7. Update the screenshots in `screenshots/` if any page changed.
 
 ## 3. Scheduled Refresh
 

@@ -5,7 +5,8 @@
 - Records: 996
 - Unique complaints: 996
 - Companies: 245
-- Categories: 11
+- Source category labels: 11
+- Reporting categories: 10
 - Date range: 2015-03-26 to 2021-09-26
 - Timely response rate: 97.9%
 - Late response rate: 2.1%
@@ -14,7 +15,7 @@
 - Missing state rate: 0.7%
 - Web submission rate: 100.0%
 
-## Top Categories
+## Reporting Categories
 
 | Category | Complaints |
 |---|---:|
@@ -24,7 +25,7 @@
 | mortgage | 91 |
 | bank_account | 72 |
 | student_loan | 53 |
-| money_transfer | 27 |
+| money_transfer | 28 |
 | vehicle_loan_or_lease | 26 |
 | payday_loan_title_loan_or_personal_loan | 21 |
 | consumer_loan | 1 |
