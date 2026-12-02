@@ -87,7 +87,7 @@ The decomposition tree helps locate contributing categories and issues; it doesn
 | Top 10 company concentration | Complaints from the top 10 companies / total | 55.1% |
 | Complex narrative rate | Narratives of 300+ words / total | 25.5% |
 | High-risk flag | Late response **or** a 300+ word narrative | 26.8% |
-| Operational risk score | Company score: late-response rate × 50 + complaint share × 35 + complex-narrative rate × 15 | — |
+| Operational risk score | Company score: late-response rate * 50 + complaint share * 35 + complex-narrative rate * 15 | — |
 
 The high-risk flag and operational risk score are project-defined measures for prioritizing review. Neither is a regulatory classification, a validated severity score or an automated decision. Details: [DAX measure library](docs/dax_measure_library.md) and [risk-scoring logic](docs/risk_scoring_logic.md).
 
