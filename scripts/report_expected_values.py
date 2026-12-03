@@ -54,6 +54,7 @@ def main() -> None:
         ("TC-06", "  of which late and 300+ words", int((late & long_narrative).sum())),
         ("TC-06", "High-risk complaint rate", f"{high_risk.mean() * 100:.1f}%"),
         ("TC-07", "Top 10 company concentration", f"{by_company.head(10).sum() / total * 100:.1f}%"),
+        ("TC-07", "Complaints at the top 10 companies (sum of the chart's bars)", int(by_company.head(10).sum())),
         ("TC-08", "Complaints with a missing state", int(missing_state.sum())),
         ("TC-09", "Complaints in category credit_reporting", int(fact["label_clean"].eq("credit_reporting").sum())),
         ("TC-09", "Complaints received in 2019", int((received.dt.year == 2019).sum())),
