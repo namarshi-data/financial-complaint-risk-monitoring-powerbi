@@ -1,47 +1,55 @@
-# Case Study: Is "High Risk" Pointing Reviewers to the Right Complaints?
+# Case Study: Does the "High-Risk" Flag Support Complaint Review Priorities?
 
-**Project:** Financial Complaint Analytics & Risk Monitoring (Power BI) · **Data:** 996 complaints, 245 companies, 2015–2021
+**Project:** Financial Complaint Analytics & Risk Monitoring — Power BI
+**Scope:** Sample of 996 U.S. financial complaints across 245 companies, 2015–2021
 
-## 1. Business question
+## Business question
 
-A complaint operations manager needs to decide where reviewers should spend their time. The report flags **267 complaints (26.8%) as "high risk"**. Before acting on that number, the question is: **what is the flag measuring, and where are the timeliness problems?**
+The dashboard flags 267 complaints (26.8%) as "high risk." Before using that flag to prioritize reviews, I investigated what it measures and where late responses are concentrated.
 
-## 2. Data checks
+## Data validation
 
-- **Records:** 996 rows, 996 unique complaint IDs, 245 companies.
-- **Categories:** 11 source category labels standardized to 10 reporting categories.
-- **Missing values:** 7 complaints (0.7%) have no state. They're kept as "Unknown" so the gap stays visible.
-- **Coverage gaps:** every complaint was submitted online, so channels can't be compared. 75% arrived in 2019, so year-on-year trends aren't reliable.
-- **Report testing:** 12 test cases checked against values recalculated in Python. They caught four defects, now fixed. For example, the monthly trend was counting companies instead of complaints (February 2019 showed 68, not 147).
+- Confirmed 996 unique complaint IDs across 245 companies.
+- Standardized 11 source category labels into 10 reporting categories.
+- Retained seven missing state values as Unknown.
+- Identified coverage limitations: all complaints were submitted online, and 75% were received in 2019.
+- Tested the report through 12 test cases, comparing outputs with independently recalculated Python results. Four defects were identified and corrected, including a monthly trend counting companies instead of complaints: February 2019 displayed 68 instead of 147.
 
-## 3. Analysis
+## Analysis
 
-The high-risk flag is a complaint answered late **or** a narrative of 300+ words. I broke the 267 flagged complaints down by which rule triggered them, then compared late-response rates by category.
+The complaint-level flag combines two conditions: a late response or a narrative containing at least 300 words. I separated these conditions and compared response timeliness across categories.
 
-| What triggered the flag | Complaints |
+| Flag trigger | Complaints |
 |---|---:|
-| 300+ word narrative only | 246 |
+| Long narrative only | 246 |
 | Late response only | 13 |
 | Both | 8 |
-| **Flagged as high risk** | **267** |
+| **Total flagged** | **267** |
 
-## 4. Finding
+## Findings
 
-- **The flag mostly measures how much people wrote.** 254 of the 267 flags (95%) involve a long narrative, and only 21 involve a late response. Narrative length suggests a case will take longer to review; it isn't a service failure.
-- **The timeliness problem is small and concentrated.** 21 complaints (2.1%) were answered late. Debt collection and mortgages are 26% of complaints but 12 of the 21 late responses (57%). Mortgages run late most often (5 of 91, or 5.5%). Credit reporting, the largest category at 42.6% of complaints, runs late only 0.7% of the time.
-- **Late doesn't mean ignored.** 20 of the 21 late complaints were still closed with a response; only one received no timely response at all.
+**The flag primarily captures narrative length.**
+Long narratives account for 254 of the 267 flagged complaints—95.1%. Word count does not establish severity, and its relationship with review effort has not been tested.
 
-## 5. Recommendation
+**Late responses concentrate in debt collection and mortgages.**
+Together, these categories represent approximately 26% of complaints but account for 12 of the 21 late responses (57.1%). Mortgages have the highest observed late-response rate, at 5.5% (5 of 91), compared with 2.1% overall.
 
-1. **Report the two signals separately.** Track late responses as a service KPI against the 95% timeliness target. Track long narratives as a workload indicator for triage and staffing.
-2. **Start the timeliness review with debt collection and mortgages.** That's 12 late cases to read in full, rather than 267 mixed ones.
-3. **Set a minimum volume before ranking companies.** 10 of the 16 companies in the High risk band have a single complaint.
+**Company risk rankings are sensitive to small counts.**
+In the separate company-level scoring model, 10 of the 16 companies assigned to the High risk band have only one complaint. These rankings need a visible sample-size qualification.
 
-## 6. Limitations
+## Recommendations
 
-- **Small counts:** category late rates rest on very few cases (mortgages: 5 of 91). They show where to look first, not proven differences.
-- **Untested threshold:** the 300-word cut-off is a project assumption. It hasn't been checked against actual review time or outcomes.
-- **No size adjustment:** the sample is U.S. complaint data and isn't adjusted for company size, so high volume doesn't by itself mean poor service.
-- **Circular drivers:** Key Influencers will always surface timeliness and narrative length, because they define the flag. They aren't independently discovered risk drivers.
+1. **Separate timeliness from narrative length.** Report late-response counts and rates against the project-defined 95% timeliness target. Present long narratives as a potential workload indicator, pending validation against actual review effort.
+2. **Begin the timeliness investigation with the 12 late cases in debt collection and mortgages.** Review their circumstances before recommending process changes.
+3. **Qualify company comparisons by complaint count.** Display the denominator beside each score and mark low-volume results as insufficient evidence for reliable ranking.
 
-Supporting detail: [risk-scoring logic](risk_scoring_logic.md) · [KPI definitions](dax_measure_library.md) · [report test cases](report_test_cases.md) · [data-quality controls](data_quality_governance.md)
+## Limitations
+
+- Findings describe this U.S. complaint sample; they do not establish performance across the wider industry.
+- Small late-response counts limit comparisons between categories.
+- The 300-word threshold is an unvalidated project assumption.
+- Complaint volumes are not adjusted for company size or customer exposure.
+- Uneven time coverage limits trend interpretation, and the single submission channel prevents channel comparisons.
+- Using timeliness and narrative length to explain a flag defined by those same variables creates circular analysis; it does not identify independent risk drivers.
+
+Supporting documentation: [Risk-scoring logic](risk_scoring_logic.md) · [KPI definitions](dax_measure_library.md) · [Report test cases](report_test_cases.md) · [Data-quality controls](data_quality_governance.md)
