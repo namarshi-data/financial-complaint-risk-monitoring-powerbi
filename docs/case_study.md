@@ -1,7 +1,7 @@
 # Case Study: Does the "High-Risk" Flag Support Complaint Review Priorities?
 
-**Project:** Financial Complaint Analytics & Risk Monitoring — Power BI
-**Scope:** Sample of 996 U.S. financial complaints across 245 companies, 2015–2021
+**Project:** Financial Complaint Analytics & Risk Monitoring - Power BI
+**Scope:** Sample of 996 U.S. financial complaints across 245 companies, 2015-2021
 
 ## Business question
 
@@ -29,7 +29,7 @@ The complaint-level flag combines two conditions: a late response or a narrative
 ## Findings
 
 **The flag primarily captures narrative length.**
-Long narratives account for 254 of the 267 flagged complaints—95.1%. Word count does not establish severity, and its relationship with review effort has not been tested.
+Long narratives account for 254 of the 267 flagged complaints - 95.1%. Word count does not establish severity, and its relationship with review effort has not been tested.
 
 **Late responses concentrate in debt collection and mortgages.**
 Together, these categories represent approximately 26% of complaints but account for 12 of the 21 late responses (57.1%). Mortgages have the highest observed late-response rate, at 5.5% (5 of 91), compared with 2.1% overall.
