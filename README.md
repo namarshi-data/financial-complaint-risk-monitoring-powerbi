@@ -7,7 +7,7 @@
 ![Power Query](https://img.shields.io/badge/Power%20Query-Data%20Preparation-0F766E)
 ![Data](https://img.shields.io/badge/Data-Public%20complaint%20sample-lightgrey)
 
-[View the seven-page PDF](reports/financial_complaint_analytics_dashboard.pdf) · [KPI definitions](docs/dax_measure_library.md) · [Data-quality controls](docs/data_quality_governance.md)
+[View the seven-page PDF](reports/financial_complaint_analytics_dashboard.pdf) · [KPI definitions](docs/dax_measure_library.md) · [Data-quality controls](docs/data_quality_governance.md) · [Report tests](docs/report_test_cases.md)
 
 ![Executive Overview](screenshots/page_01_executive_overview.png)
 
@@ -136,12 +136,13 @@ erDiagram
 3. [Risk-scoring logic](docs/risk_scoring_logic.md): flag definitions and assumptions
 4. [Data-quality documentation](docs/data_quality_governance.md): controls and limitations
 5. [Power Query transformations](docs/power_query_transformations.md): the preparation steps, copied from the report
+6. [Report test cases](docs/report_test_cases.md): report totals, filters, drill-through and refresh checked against the source data
 
 ## Open locally
 
 **Power BI report**
 1. Open `powerbi/financial_complaint_analytics.pbix` in Power BI Desktop.
-2. Go to **Transform data → Data source settings** and point all three CSV sources to your local `data/raw/` folder (the saved paths are from the author's machine).
+2. Go to **Transform data → Edit parameters** and set `DataFolder` to your local `data\raw\` folder, ending with a backslash.
 3. Refresh the tables. More detail in the [deployment guide](docs/deployment_guide.md).
 
 **Data validation**

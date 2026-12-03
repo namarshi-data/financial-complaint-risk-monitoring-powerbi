@@ -1,6 +1,6 @@
 # Power Query Transformations
 
-The Power Query steps used in `powerbi/financial_complaint_analytics.pbix`, copied from the report. Source paths are shown as `<your-repo-folder>\data\raw\`; point them at your local copy of the repository (see the [deployment guide](deployment_guide.md)).
+The Power Query steps used in `powerbi/financial_complaint_analytics.pbix`, copied from the report. Each source path is built from the `DataFolder` text parameter, which holds the full path to the repository's `data\raw\` folder, so the report refreshes on any computer once that one value is set (see the [deployment guide](deployment_guide.md)).
 
 ---
 
@@ -37,7 +37,7 @@ What the steps do:
 
 ```powerquery
 let
-  Source = Csv.Document(File.Contents("<your-repo-folder>\data\raw\fact_complaints.csv"), [Delimiter = ",", Columns = 12, Encoding = 65001]),
+  Source = Csv.Document(File.Contents(DataFolder & "fact_complaints.csv"), [Delimiter = ",", Columns = 12, Encoding = 65001]),
   #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
   #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Complaint ID", Int64.Type}, {"Date received", type date}, {"month", type date}, {"Product", type text}, {"label_clean", type text}, {"Issue", type text}, {"Company", type text}, {"State", type text}, {"Submitted via", type text}, {"Company response to consumer", type text}, {"Timely response?", type text}, {"narrative_word_count", Int64.Type}}, "en-US"),
     #"Renamed Columns" = Table.RenameColumns(#"Changed column type",{{"Complaint ID", "ComplaintID"}, {"Date received", "DateReceived"}, {"month", "MonthText"}, {"label_clean", "CategoryKey"}, {"Submitted via", "SubmittedVia"}, {"Company response to consumer", "CompanyResponse"}, {"Timely response?", "TimelyResponse"}, {"narrative_word_count", "NarrativeWordCount"}}),
@@ -142,7 +142,7 @@ These tables are loaded for reconciliation only. No report visual uses them as a
 
 ```powerquery
 let
-  Source = Csv.Document(File.Contents("<your-repo-folder>\data\raw\company_category_summary.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001]),
+  Source = Csv.Document(File.Contents(DataFolder & "company_category_summary.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001]),
   #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
   #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Company", type text}, {"label_clean", type text}, {"complaint_count", Int64.Type}, {"timely_rate", type number}}, "en-US")
 in
@@ -153,7 +153,7 @@ in
 
 ```powerquery
 let
-  Source = Csv.Document(File.Contents("<your-repo-folder>\data\raw\monthly_category_kpis.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001]),
+  Source = Csv.Document(File.Contents(DataFolder & "monthly_category_kpis.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001]),
   #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
   #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"month", type date}, {"label_clean", type text}, {"complaint_count", Int64.Type}, {"avg_narrative_word_count", type number}, {"timely_rate", type number}}, "en-US")
 in

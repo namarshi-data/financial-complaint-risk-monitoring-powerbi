@@ -9,18 +9,15 @@ This guide explains how to open, refresh, publish, and share the Power BI report
 
    `powerbi/financial_complaint_analytics.pbix`
 
-3. In Power BI Desktop, go to:
+3. In Power BI Desktop, go to **Home > Transform data > Edit parameters**.
+4. Set `DataFolder` to the full path of this repository's `data\raw\` folder on your computer, ending with a backslash, for example:
 
-   `Home > Transform Data > Data source settings`
+   `C:\Users\<you>\financial-complaint-risk-monitoring-powerbi\data\raw\`
 
-4. Change each CSV source to your local copy of the repository. The saved paths point to the author's machine (`D:\...\data\processed\powerbi\`), so all three sources need updating:
-
-   - `data/raw/fact_complaints.csv`
-   - `data/raw/company_category_summary.csv`
-   - `data/raw/monthly_category_kpis.csv`
+   All three CSV sources (`fact_complaints.csv`, `company_category_summary.csv` and `monthly_category_kpis.csv`) are built from this one parameter.
 
 5. Refresh the dataset.
-6. Review each report page to confirm visuals, slicers, drill-through navigation, and AI visuals load correctly.
+6. Review each report page to confirm visuals, slicers, drill-through navigation, and AI visuals load correctly. To check the numbers, run the [report test cases](report_test_cases.md).
 7. Save the updated PBIX file.
 
 ## 2. Publish to Power BI Service
