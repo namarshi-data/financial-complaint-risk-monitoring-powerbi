@@ -18,7 +18,7 @@
 | | |
 |---|---|
 | **Business problem** | Complaint teams need to see where volume concentrates, which responses run late and which cases warrant a closer look. |
-| **What I built** | The Power Query preparation, a star-schema model, DAX measures and seven report pages, with Python validation and documented reporting assumptions. |
+| **What I built** | The Power Query preparation, a star-schema model, DAX measures and seven report pages, with Python validation, 12 report tests and documented reporting assumptions. |
 | **Data** | 996 complaints from 245 companies, March 2015 to September 2021, using the fields of the U.S. CFPB Consumer Complaint Database. U.S. data, used to show complaint analytics that carry over to Canadian financial services. |
 | **Quick review** | The [PDF export](reports/financial_complaint_analytics_dashboard.pdf) shows all seven pages, no Power BI needed. |
 
@@ -116,6 +116,18 @@ erDiagram
 
 ---
 
+## Report testing
+
+[`scripts/report_expected_values.py`](scripts/report_expected_values.py) recalculates every expected value straight from the source CSVs, so the tests don't rely on the report's own numbers.
+
+| | |
+|---|---|
+| **Test cases** | 12, covering totals, the monthly trend, timeliness, the high-risk flag, blank values, slicers, drill-through, the QA tables and refresh on a second computer |
+| **Defects found and fixed** | 4: the trend chart counted companies instead of complaints; file paths only worked on my computer; the date axis skipped months with no complaints; a top-10 KPI sat beside a top-5 chart |
+| **Details** | [Test cases and defect log](docs/report_test_cases.md) |
+
+---
+
 ## Technical skills
 
 | Area | Evidence |
@@ -125,7 +137,7 @@ erDiagram
 | DAX | Rates, rankings, concentration, rule-based flag and weighted score |
 | Data modelling | One complaint-level fact table with six dimensions |
 | SQL | MySQL view layer for reporting logic and validation ([`sql/create_views.sql`](sql/create_views.sql)) |
-| Python | Data validation and profiling scripts |
+| Python | Data validation, profiling and report-test scripts |
 
 ---
 
@@ -151,9 +163,10 @@ erDiagram
 pip install -r requirements.txt
 python scripts/validate_data.py
 python scripts/generate_data_profile.py
+python scripts/report_expected_values.py
 ```
 
-Checks and expected outputs: [validation guide](docs/data_validation_guide.md).
+Checks and expected outputs: [validation guide](docs/data_validation_guide.md). The last script prints the expected value for each [report test](docs/report_test_cases.md).
 
 ---
 
