@@ -122,8 +122,9 @@ erDiagram
 
 | | |
 |---|---|
-| **Test cases** | 12, covering totals, the monthly trend, timeliness, the high-risk flag, blank values, slicers, drill-through, the QA tables and refresh on a second computer |
+| **Test cases** | 12, covering totals, the monthly trend, timeliness, the high-risk flag, blank values, slicers, drill-through, the QA tables and refresh from a fresh clone |
 | **Defects found and fixed** | 4: the trend chart counted companies instead of complaints; file paths only worked on my computer; the date axis skipped months with no complaints; a top-10 KPI sat beside a top-5 chart |
+| **Last run** | All 12 passed, 2026-12-03 |
 | **Details** | [Test cases and defect log](docs/report_test_cases.md) |
 
 ---
