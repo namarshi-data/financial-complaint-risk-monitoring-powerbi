@@ -7,7 +7,7 @@
 ![Power Query](https://img.shields.io/badge/Power%20Query-Data%20Preparation-0F766E)
 ![Data](https://img.shields.io/badge/Data-Public%20complaint%20sample-lightgrey)
 
-[View the seven-page PDF](reports/financial_complaint_analytics_dashboard.pdf) · [One-page case study](docs/case_study.md) · [KPI definitions](docs/dax_measure_library.md) · [Data-quality controls](docs/data_quality_governance.md) · [Report tests](docs/report_test_cases.md)
+[View the seven-page PDF](reports/financial_complaint_analytics_dashboard.pdf) · [One-page case study](docs/case_study.pdf) · [KPI definitions](docs/dax_measure_library.md) · [Data-quality controls](docs/data_quality_governance.md) · [Report tests](docs/report_test_cases.md)
 
 ![Executive Overview](screenshots/page_01_executive_overview.png)
 
@@ -34,7 +34,7 @@
 | **254 of the 267** "high-risk" complaints (95%) are flagged for a 300+ word narrative; **21** for a late response. | The flag mostly measures likely review effort, not lateness. |
 | **75%** of complaints were received in 2019. | Comparisons across years rest on small numbers outside 2019. |
 
-**Recommendation:** review late responses separately from long narratives, starting with debt collection and mortgages. That keeps a measurable timeliness problem from being hidden inside a word-count proxy. The reasoning, from data checks to limitations, is in the [one-page case study](docs/case_study.md).
+**Recommendation:** review late responses separately from long narratives, starting with debt collection and mortgages. That keeps a measurable timeliness problem from being hidden inside a word-count proxy. The reasoning, from data checks to limitations, is in the [one-page case study](docs/case_study.pdf).
 
 ---
 
@@ -144,7 +144,7 @@ erDiagram
 
 ## Review the project
 
-1. [Case study](docs/case_study.md): business question, data checks, analysis, finding, recommendation and limitations on one page
+1. [Case study](docs/case_study.pdf): business question, data checks, analysis, finding, recommendation and limitations on one page
 2. [PDF report](reports/financial_complaint_analytics_dashboard.pdf): all seven pages
 3. [DAX measure library](docs/dax_measure_library.md): KPI calculations
 4. [Risk-scoring logic](docs/risk_scoring_logic.md): flag definitions and assumptions
