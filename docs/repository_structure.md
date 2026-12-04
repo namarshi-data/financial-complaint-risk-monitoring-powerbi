@@ -22,7 +22,8 @@ financial-complaint-risk-monitoring-powerbi/
 │   ├── dax_measure_library.md           Every DAX measure, copied from the report
 │   ├── deployment_guide.md              Open, refresh and publish the report
 │   ├── images/
-│   │   └── case_study_chart.png         Chart used in the case study
+│   │   ├── case_study_chart.png         Chart used in the text version of the case study
+│   │   └── case_study_page.png          The one-page case study, shown on the case study page
 │   ├── power_query_transformations.md   Power Query steps, copied from the report
 │   ├── project_overview.md              Objective, pages and metrics
 │   ├── report_test_cases.md             12 report tests and the defect log

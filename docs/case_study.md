@@ -1,11 +1,9 @@
-# Is “High Risk” Sending Complaint Reviewers to the Right Cases?
+<a href="case_study.pdf"><img src="images/case_study_page.png" alt="Is “High Risk” Sending Complaint Reviewers to the Right Cases?. 254 of 267 flagged complaints involved long narratives; 21 involved late responses. Portfolio case study using 996 public U.S. complaints across 245 companies." width="100%"></a>
 
-*Portfolio case study using 996 public U.S. complaints across 245 companies*  
-Namarshi Palit · Data Analyst · December 2026
+[Open the PDF](case_study.pdf) · [Back to the project](../README.md)
 
-> **254 of 267** flagged complaints involved long narratives; 21 involved late responses
-
-[Download the one-page PDF](case_study.pdf) · [Back to the project](../README.md)
+<details>
+<summary><b>Text version</b></summary>
 
 ## Business problem
 
@@ -21,22 +19,24 @@ I separated flagged complaints by the rule that triggered them, compared late-re
 
 ## What I found
 
-<img src="images/case_study_chart.png" width="440" alt="Bar chart of 267 flagged complaints by trigger: 246 long narrative only, 8 both, 13 late response only." />
+<img src="images/case_study_chart.png" width="560" alt="Bar chart of 267 flagged complaints by trigger: 246 long narrative only, 8 both, 13 late response only." />
 
 254 of the 267 flagged complaints involved long narratives, while only 21 involved late responses. The combined flag therefore primarily reflected narrative length, whose relationship with review effort had not been validated.
 
-Debt collection and mortgages accounted for 12 of the 21 late responses, despite representing approximately 26% of complaints. Separately, I ran 12 report test cases; four defects were found and fixed, including a monthly trend counting companies instead of complaints.
+Debt collection and mortgages accounted for 12 of the 21 late responses, despite representing approximately 26% of complaints. Separately, 12 report test cases found four defects, all fixed.
+
+## Decision supported & expected benefit
+
+Complaint operations can investigate the 21 late responses separately while retaining severity review for other complaints. This makes the purpose of each review queue explicit. Correcting February 2019’s count from 68 to 147 also gives management an accurate volume measure for workload discussions.
 
 ## Recommended action
 
-Separate response timeliness from narrative length. Use late responses to investigate service performance and treat narrative length as an unvalidated workload indicator. Begin the timeliness investigation with the 12 late debt-collection and mortgage cases. Retain broader complaint review criteria because timely responses do not establish that a complaint lacks severity.
+Separate response timeliness from narrative length. Use late responses to investigate service performance and treat narrative length as an unvalidated workload indicator. Begin the timeliness investigation with the 12 late debt-collection and mortgage cases.
 
-**How I’d measure it:** before using narrative length for staffing, validate it against actual review time.
-
-## Business value demonstrated
-
-The case study turns an ambiguous risk label into distinct, actionable measures and provides a focused starting point for investigation. It does not establish that review time or service performance improved.
+**How I’d measure it:** track late-response rates over time and validate narrative length against actual handling time before using it for staffing.
 
 ## Limitations
 
-This is a small U.S. sample: 750 of the 996 complaints (75%) are from 2019. Category differences rest on few late cases, and the 300-word threshold is a project assumption rather than a validated severity measure.
+This is a small U.S. sample: 750 of the 996 complaints (75%) are from 2019. Category differences rest on few late cases, and the 300-word threshold is a project assumption rather than a validated severity measure. Review time saved was not measured.
+
+</details>
