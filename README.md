@@ -87,7 +87,7 @@ The decomposition tree helps locate contributing categories and issues; it doesn
 | Top 10 company concentration | Complaints from the top 10 companies / total | 55.1% |
 | Complex narrative rate | Narratives of 300+ words / total | 25.5% |
 | High-risk flag | Late response **or** a 300+ word narrative | 26.8% |
-| Operational risk score | Company score: late-response rate * 50 + complaint share * 35 + complex-narrative rate * 15 | Per company: 0–65 |
+| Operational risk score | Company score: late-response rate * 50 + complaint share * 35 + complex-narrative rate * 15 | Per company: 0-65 |
 
 Company scores range from 0 to 65; the highest belong to companies with a single complaint, so read the score alongside complaint volume.
 
